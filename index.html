@@ -34,15 +34,15 @@
     --bg:#ffffff;
     --glow-1:rgba(13,148,136,.10);
     --glow-2:rgba(14,165,233,.10);
-    --surface:#f5f8fb;
+    --surface:#fafafa;
     --card:#ffffff;
     --fg:#0f172a;
-    --muted:#5b6b82;
+    --muted:#475569;
     --brand:#0d9488;
     --brand-strong:#0b7a70;
     --accent:#0ea5e9;
-    --border:#e6eaf1;
-    --border-strong:#d3dae6;
+    --border:#e2e8f0;
+    --border-strong:#cbd5e1;
     --shadow-sm:0 1px 2px rgba(15,23,42,.05);
     --shadow:0 12px 34px rgba(15,23,42,.10);
     --ok:#0d9488;   --ok-bg:rgba(13,148,136,.10);
@@ -59,13 +59,13 @@
       --glow-2:rgba(56,189,248,.14);
       --surface:#0f1729;
       --card:#0f1729;
-      --fg:#e8eefb;
-      --muted:#95a6bd;
+      --fg:#edf0f7;
+      --muted:#94a3b8;
       --brand:#2dd4bf;
       --brand-strong:#5eead4;
       --accent:#38bdf8;
       --border:#1e293b;
-      --border-strong:#2b3b55;
+      --border-strong:#334155;
       --shadow-sm:0 1px 2px rgba(0,0,0,.5);
       --shadow:0 16px 42px rgba(0,0,0,.5);
       --ok:#34d399;   --ok-bg:rgba(52,211,153,.14);
@@ -149,6 +149,16 @@
   .card h3 { margin:0 0 6px; font-size:1rem; display:flex; align-items:center; gap:8px; }
   .card h3::before { content:""; width:7px; height:7px; border-radius:50%; background:linear-gradient(135deg,var(--brand),var(--accent)); flex:none; }
   .card p { margin:0; color:var(--muted); font-size:.9rem; }
+
+  .features { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .feature { display:flex; gap:14px; align-items:flex-start; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; box-shadow:var(--shadow-sm); transition:transform .2s, box-shadow .2s, border-color .2s; }
+  .feature:hover { transform:translateY(-2px); box-shadow:var(--shadow); border-color:var(--border-strong); }
+  .feature .ic { width:40px; height:40px; flex:none; border-radius:11px; background:var(--ok-bg); color:var(--brand); display:grid; place-items:center; }
+  .feature .ic svg { width:22px; height:22px; }
+  .feature h3 { margin:0 0 4px; font-size:.98rem; }
+  .feature p { margin:0; color:var(--muted); font-size:.9rem; }
+  .feature.wide { grid-column:1 / -1; }
+  @media (max-width:720px) { .features { grid-template-columns:1fr; } }
 
   pre { background:var(--code-bg); color:var(--code-fg); border:1px solid var(--border); border-radius:14px; padding:18px 20px; overflow:auto; font-size:.85rem; line-height:1.75; box-shadow:var(--shadow-sm); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace; }
 
@@ -295,14 +305,14 @@
 
   <section id="features">
     <h2>它能做什么</h2>
-    <div class="grid">
-      <div class="card"><h3>全屋同步播放</h3><p>所有房间播放同一首歌，人耳听不出任何延迟差。</p></div>
-      <div class="card"><h3>分区独立播放</h3><p>厨房听新闻，客厅听音乐，卧室听白噪音，互不干扰。</p></div>
-      <div class="card"><h3>无线 5.1 环绕声（规划中）</h3><p>3-4 个 ESP32 节点分别驱动左前、右前、中置、环绕和低音炮。</p></div>
-      <div class="card"><h3>手机音源接入</h3><p>iPhone 走 AirPlay，Android 走蓝牙或 DLNA，Spotify 走 Spotify Connect。</p></div>
-      <div class="card"><h3>智能家居集成</h3><p>原生对接 Home Assistant、Music Assistant、ESPHome。</p></div>
-      <div class="card"><h3>低成本扩展</h3><p>一个节点不到 ¥200，可以一个一个房间慢慢加。</p></div>
-      <div class="card"><h3>开源可修复</h3><p>固件、硬件设计、文档全部开放。你的设备不会被一次软件更新变成废铁。</p></div>
+    <div class="features">
+      <div class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8"/><path d="M20 4v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 16"/><path d="M4 20v-4h4"/></svg></span><div><h3>全屋同步播放</h3><p>所有房间播放同一首歌，人耳听不出任何延迟差。</p></div></div>
+      <div class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span><div><h3>分区独立播放</h3><p>厨房听新闻，客厅听音乐，卧室听白噪音，互不干扰。</p></div></div>
+      <div class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h3l5 4V5L7 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M18.7 6a8.5 8.5 0 0 1 0 12"/></svg></span><div><h3>无线 5.1 环绕声（规划中）</h3><p>3-4 个 ESP32 节点分别驱动左前、右前、中置、环绕和低音炮。</p></div></div>
+      <div class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><div><h3>手机音源接入</h3><p>iPhone 走 AirPlay，Android 走蓝牙或 DLNA，Spotify 走 Spotify Connect。</p></div></div>
+      <div class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span><div><h3>智能家居集成</h3><p>原生对接 Home Assistant、Music Assistant、ESPHome。</p></div></div>
+      <div class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><div><h3>低成本扩展</h3><p>一个节点不到 ¥200，可以一个一个房间慢慢加。</p></div></div>
+      <div class="feature wide"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8l-4 4 4 4"/><path d="M15 8l4 4-4 4"/></svg></span><div><h3>开源可修复</h3><p>固件、硬件设计、文档全部开放。你的设备不会被一次软件更新变成废铁。</p></div></div>
     </div>
   </section>
 
