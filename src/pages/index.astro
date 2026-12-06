@@ -1,6 +1,6 @@
 ---
 // OpenAudio 站首页：结构从原静态 index.html 原样迁入；样式在 src/styles/site.css，
-// 页脚换成统一页脚（品牌规范 §8，current="openaudio"），许可证声明留在页脚上方。
+// 页脚换成统一页脚（品牌规范 §8，按 host 自动识别本站），许可证声明留在页脚上方。
 import Base from '../layouts/Base.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 ---
@@ -178,7 +178,7 @@ import SiteFooter from '../components/SiteFooter.astro';
     除非特别说明，本项目代码以 GPLv3 发布，硬件设计以 CERN-OHL-S 发布。Snapcast 是独立开源项目，与本项目无官方关联。</p>
 </div>
 
-<SiteFooter current="openaudio" />
+<SiteFooter />
 
 <script is:inline>
   (function () {
