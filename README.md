@@ -8,7 +8,7 @@ Imagrove OpenAudio 官网门户（landing page）+ 文档入口。
 ## 部署
 
 托管在 **Vercel**（团队 `imagroves-projects`），自定义域名 `openaudio.imagrove.com`。
-当前走 **Vercel 隧道**：`.github/workflows/deploy.yml`（push 触发，GitHub Actions 内 CLI 上传），尚未连 Vercel↔Git 直连。部署机制与切换到原生 Git 集成的步骤统一见工作区根目录 `../独立站技术架构.md` §2.3。
+主路径 **Vercel 原生 Git 集成**（2026-12-15 切换完成）：推 `main` → Vercel 云端构建上线。隧道 workflow（`.github/workflows/deploy.yml`）已改为手动触发备用。部署机制与切换/回退统一见工作区根目录 `../独立站技术架构.md` §2.3。
 
 ## 内容
 

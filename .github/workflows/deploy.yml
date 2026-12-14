@@ -1,8 +1,19 @@
-name: Vercel Production Deployment
+# 备用部署路径（手动触发）。
+#
+# 主路径已是 Vercel 原生 Git 集成：push main 后由 Vercel 直接拉取仓库、云端构建。
+# 本 workflow 保留作兜底——原生集成故障时，在 Actions 页面点 "Run workflow" 即可用隧道部署。
+#
+# 回退到隧道（长期使用）：
+#   1. 先把 Vercel 项目 Settings → Git 断开仓库连接，避免两条路径同时部署
+#   2. 把下面的 `workflow_dispatch:` 改回：
+#        push:
+#          branches: [main]
+#   3. 确认三个 Secrets 仍在
+# 完整顺序见工作区根目录 独立站技术架构.md §2.3
+
+name: Vercel Production Deployment (备用 · 手动)
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 jobs:
